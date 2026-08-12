@@ -1,0 +1,64 @@
+/* ==========================================================================
+   EcoBite Design Tokens
+   Palette: fresh compost-to-growth greens/teals with warm food-waste accents
+   ========================================================================== */
+:root{
+  /* --- Core palette --- */
+  --leaf:        #1F7A54;   /* primary green - growth */
+  --leaf-dark:   #145C3E;
+  --teal:        #0FA3A3;   /* water / freshness */
+  --sky:         #2E86D6;   /* trust / data */
+  --clay:        #F2994A;   /* food / warmth */
+  --sun:         #F5C242;   /* attention / energy */
+  --plum:        #8B5FBF;   /* insight / analytics */
+  --berry:       #E85D75;   /* alert / waste */
+
+  /* --- Surfaces --- */
+  --bg:          #F6FAF6;
+  --bg-alt:      #EFF7F1;
+  --surface:     rgba(255,255,255,0.72);
+  --surface-solid: #FFFFFF;
+  --border:      rgba(15,60,45,0.10);
+  --ink:         #12241C;
+  --ink-soft:    #4A5D54;
+  --ink-faint:   #7C8D84;
+
+  /* --- Gradients --- */
+  --grad-hero: linear-gradient(135deg, #E6F7EC 0%, #DFF3F1 45%, #E9F2FB 100%);
+  --grad-leaf: linear-gradient(135deg, var(--leaf) 0%, var(--teal) 100%);
+  --grad-warm: linear-gradient(135deg, var(--clay) 0%, var(--sun) 100%);
+  --grad-cool: linear-gradient(135deg, var(--sky) 0%, var(--plum) 100%);
+  --grad-berry: linear-gradient(135deg, var(--berry) 0%, var(--clay) 100%);
+
+  /* --- Typography --- */
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* --- Radius / shadow / motion --- */
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-pill: 999px;
+  --shadow-sm: 0 2px 8px rgba(18,36,28,0.06);
+  --shadow-md: 0 8px 24px rgba(18,36,28,0.08);
+  --shadow-lg: 0 20px 50px rgba(18,36,28,0.14);
+  --ease: cubic-bezier(.22,.9,.32,1);
+  --dur: .35s;
+
+  /* --- Layout --- */
+  --maxw: 1200px;
+  --nav-h: 72px;
+}
+
+[data-theme="dark"]{
+  --bg:          #0E1712;
+  --bg-alt:      #101B15;
+  --surface:     rgba(22,34,28,0.72);
+  --surface-solid: #142019;
+  --border:      rgba(255,255,255,0.08);
+  --ink:         #EAF3EC;
+  --ink-soft:    #B7C7BE;
+  --ink-faint:   #7F9089;
+  --grad-hero: linear-gradient(135deg, #10251C 0%, #0E2422 45%, #101E2C 100%);
+}

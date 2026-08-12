@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoBite — Smart Food Waste Management</title>
+<meta name="description" content="EcoBite: a cloud-ready platform for reporting, monitoring, and reducing food waste in your community.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<!-- ============ TOASTS ============ -->
+<div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+<!-- ============ NAVBAR ============ -->
+<header class="navbar">
+  <div class="container">
+    <div class="brand"><span class="leaf-mark">🌱</span> EcoBite</div>
+    <ul class="nav-links" id="navLinks">
+      <li><button data-target="home" class="active">Home</button></li>
+      <li><button data-target="dashboard">Dashboard</button></li>
+      <li><button data-target="report">Report Waste</button></li>
+      <li><button data-target="reports">History</button></li>
+      <li><button data-target="analytics">Analytics</button></li>
+      <li><button data-target="impact">Impact</button></li>
+      <li><button data-target="awareness">Awareness</button></li>
+      <li><button data-target="about">About</button></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="clock-pill" id="liveClock">—</div>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+      <button class="nav-burger" id="navBurger" aria-label="Open menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ HOME ============ -->
+<section id="view-home">
+  <div class="hero">
+    <div class="hero-blob b1"></div>
+    <div class="hero-blob b2"></div>
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-badge">☁️ Cloud-ready prototype · frontend demo</div>
+        <h1>Report food waste.<br>Create a <span class="accent">better tomorrow</span>.</h1>
+        <p class="lede">A smart platform for reporting, monitoring and reducing food waste in our community — built for canteens, hostels, and campus events.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" data-target="report">🍽️ Report Food Waste</button>
+          <button class="btn btn-outline" data-target="dashboard">📊 View Dashboard</button>
+          <button class="btn btn-ghost" data-target="about">ℹ️ Learn How It Works</button>
+        </div>
+        <div class="hero-stats">
+          <div><b id="heroTotal">—</b><span>kg logged</span></div>
+          <div><b id="heroReports">—</b><span>reports</span></div>
+          <div><b id="heroScore">—</b><span>sustainability score</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="card stream-card">
+          <div class="eyebrow" style="margin-bottom:10px;">Live waste stream</div>
+          <div class="stream-row"><span class="stream-emoji">🥗</span><span>Vegetables</span><div class="stream-fill"><i style="width:72%;background:linear-gradient(90deg,#1F7A54,#0FA3A3);"></i></div></div>
+          <div class="stream-row"><span class="stream-emoji">🍞</span><span>Bakery</span><div class="stream-fill"><i style="width:48%;background:linear-gradient(90deg,#F2994A,#F5C242);"></i></div></div>
+          <div class="stream-row"><span class="stream-emoji">🍚</span><span>Rice &amp; Grains</span><div class="stream-fill"><i style="width:35%;background:linear-gradient(90deg,#2E86D6,#8B5FBF);"></i></div></div>
+          <div class="stream-row"><span class="stream-emoji">🍎</span><span>Fruits</span><div class="stream-fill"><i style="width:58%;background:linear-gradient(90deg,#1F7A54,#F5C242);"></i></div></div>
+          <div class="stream-row"><span class="stream-emoji">🍛</span><span>Prepared Food</span><div class="stream-fill"><i style="width:64%;background:linear-gradient(90deg,#E85D75,#F2994A);"></i></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none"><path fill="var(--bg)" d="M0,32 C240,60 480,0 720,16 C960,32 1200,56 1440,24 L1440,60 L0,60 Z"></path></svg>
+
+  <div class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Why EcoBite</div>
+        <h2>Every plate tells a story</h2>
+        <p>Reporting food waste turns invisible loss into visible, actionable data — helping canteens and campuses spot patterns and cut waste over time.</p>
+      </div>
+      <div class="awareness-grid">
+        <div class="card awareness-card"><div class="a-icon">📝</div><h4>Report in seconds</h4><p>A quick, guided form captures category, quantity, location and reason.</p></div>
+        <div class="card awareness-card"><div class="a-icon">📊</div><h4>See it on a dashboard</h4><p>Live stats and charts update instantly as new reports come in.</p></div>
+        <div class="card awareness-card"><div class="a-icon">🏆</div><h4>Track your score</h4><p>A sustainability score reflects reporting habits and week-over-week trends.</p></div>
+        <div class="card awareness-card"><div class="a-icon">☁️</div><h4>Cloud-ready</h4><p>Built to plug into a real cloud database when it's time to go to production.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DASHBOARD ============ -->
+<section id="view-dashboard" hidden>
+  <div class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Dashboard</div>
+        <h2>Campus sustainability at a glance</h2>
+        <p>Updates automatically the moment a new report is submitted.</p>
+      </div>
+
+      <div class="stat-grid">
+        <div class="card stat-card">
+          <div class="stat-icon" style="background:rgba(31,122,84,.14);">⚖️</div>
+          <div class="stat-value" id="statTotalWaste">0 kg</div>
+          <div class="stat-label">Total food waste</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-icon" style="background:rgba(15,163,163,.14);">📋</div>
+          <div class="stat-value" id="statReports">0</div>
+          <div class="stat-label">Reports submitted</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-icon" style="background:rgba(46,134,214,.14);">📅</div>
+          <div class="stat-value" id="statWeek">0 kg</div>
+          <div class="stat-label">Waste this week</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-icon" style="background:rgba(139,95,191,.14);">🗓️</div>
+          <div class="stat-value" id="statMonth">0 kg</div>
+          <div class="stat-label">Waste this month</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-icon" style="background:rgba(242,153,74,.16);">🍛</div>
+          <div class="stat-value" id="statTopCategory" style="font-size:1.2rem;">—</div>
+          <div class="stat-label">Most wasted category</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-icon" style="background:rgba(245,194,66,.2);">📍</div>
+          <div class="stat-value" id="statTopLocation" style="font-size:1.2rem;">—</div>
+          <div class="stat-label">Most reported location</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-icon" style="background:rgba(232,93,117,.14);">📉</div>
+          <div class="stat-value" id="statReduction">0%</div>
+          <div class="stat-label">Weekly reduction</div>
+          <div class="stat-sub" id="statReductionSub"></div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-icon" style="background:rgba(31,122,84,.14);">🌍</div>
+          <div class="stat-value">Cloud-ready</div>
+          <div class="stat-label">Architecture status</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REPORT FORM ============ -->
+<section id="view-report" hidden>
+  <div class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">New report</div>
+        <h2>Report food waste</h2>
+        <p>Every field marked <span class="req">*</span> is required. It takes less than a minute.</p>
+      </div>
+
+      <form class="card form-card" id="reportForm" novalidate>
+        <div class="field full" data-field="category">
+          <label>Food category <span class="req">*</span></label>
+          <div class="chip-group" id="categoryChips" data-value="">
+            <div class="chip" data-value="🍚 Rice & Grains">🍚 Rice &amp; Grains</div>
+            <div class="chip" data-value="🥗 Vegetables">🥗 Vegetables</div>
+            <div class="chip" data-value="🍎 Fruits">🍎 Fruits</div>
+            <div class="chip" data-value="🍞 Bakery">🍞 Bakery</div>
+            <div class="chip" data-value="🥛 Dairy">🥛 Dairy</div>
+            <div class="chip" data-value="🍛 Prepared Food">🍛 Prepared Food</div>
+            <div class="chip" data-value="🍱 Other">🍱 Other</div>
+          </div>
+          <div class="error-msg"></div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field" data-field="quantity">
+            <label>Quantity <span class="req">*</span></label>
+            <input type="number" id="quantityInput" min="0.1" step="0.1" placeholder="e.g. 3.5">
+            <div class="error-msg"></div>
+          </div>
+          <div class="field" data-field="unit">
+            <label>Unit <span class="req">*</span></label>
+            <select id="unitInput">
+              <option value="">Select unit</option>
+              <option value="kg">Kilograms</option>
+              <option value="g">Grams</option>
+              <option value="portions">Portions</option>
+              <option value="items">Items</option>
+            </select>
+            <div class="error-msg"></div>
+          </div>
+
+          <div class="field" data-field="location">
+            <label>Location <span class="req">*</span></label>
+            <select id="locationInput">
+              <option value="">Select location</option>
+              <option>College Canteen</option>
+              <option>Hostel</option>
+              <option>Cafeteria</option>
+              <option>Food Court</option>
+              <option>Campus Event</option>
+              <option>Other</option>
+            </select>
+            <div class="error-msg"></div>
+          </div>
+          <div class="field">
+            <label>Approximate location (optional)</label>
+            <button type="button" class="btn btn-ghost btn-sm" id="useLocationBtn">📍 Use my approximate location</button>
+            <div class="error-msg" id="geoNote" style="color:var(--ink-faint); font-weight:500;"></div>
+          </div>
+
+          <div class="field" data-field="date">
+            <label>Date <span class="req">*</span></label>
+            <input type="date" id="dateInput">
+            <div class="error-msg"></div>
+          </div>
+          <div class="field" data-field="time">
+            <label>Time <span class="req">*</span></label>
+            <input type="time" id="timeInput">
+            <div class="error-msg"></div>
+          </div>
+        </div>
+
+        <div class="field full" data-field="reason">
+          <label>Reason for waste <span class="req">*</span></label>
+          <div class="chip-group" id="reasonChips" data-value="">
+            <div class="chip" data-value="Overproduction">Overproduction</div>
+            <div class="chip" data-value="Excess food">Excess food</div>
+            <div class="chip" data-value="Spoilage">Spoilage</div>
+            <div class="chip" data-value="Expired food">Expired food</div>
+            <div class="chip" data-value="Poor storage">Poor storage</div>
+            <div class="chip" data-value="Leftovers">Leftovers</div>
+            <div class="chip" data-value="Other">Other</div>
+          </div>
+          <div class="error-msg"></div>
+        </div>
+
+        <div class="field full">
+          <label>Description (optional)</label>
+          <textarea id="descriptionInput" rows="3" placeholder="Any extra detail that might help..."></textarea>
+        </div>
+
+        <div class="field full">
+          <label>Photo (optional)</label>
+          <label class="file-drop" for="reportImage">
+            📷 Click to upload a photo of the waste<br>
+            <div id="filePreview"></div>
+          </label>
+          <input type="file" id="reportImage" accept="image/*" style="display:none;">
+        </div>
+
+        <div class="storage-note">
+          💾 <span>This demo stores reports in your browser's <strong>LocalStorage</strong> — there's no backend or database. In a production deployment, this would be replaced by a cloud database (see the <em>About</em> page).</span>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" style="margin-top:20px;">Submit Report</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REPORT HISTORY ============ -->
+<section id="view-reports" hidden>
+  <div class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Report history</div>
+        <h2>All submitted reports</h2>
+        <p>Search, filter, and track the status of every report.</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-wrap"><span>🔍</span><input type="text" id="reportSearch" placeholder="Search by ID, category, location, or reason…"></div>
+        <select id="filterCategory"><option value="">All categories</option></select>
+        <select id="filterLocation"><option value="">All locations</option></select>
+        <select id="filterStatus">
+          <option value="">All statuses</option>
+          <option>Reported</option>
+          <option>Under Review</option>
+          <option>Resolved</option>
+        </select>
+      </div>
+
+      <div class="card table-card" id="reportsTableWrap">
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Date</th><th>Category</th><th>Quantity</th><th>Location</th><th>Reason</th><th>Status</th><th></th></tr>
+          </thead>
+          <tbody id="reportsBody"></tbody>
+        </table>
+      </div>
+      <div class="card empty-state" id="reportsEmpty" hidden>
+        <div class="e-icon">🍽️</div>
+        <h4>No reports match your filters</h4>
+        <p>Try clearing search or filters, or submit a new report.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ANALYTICS ============ -->
+<section id="view-analytics" hidden>
+  <div class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Analytics</div>
+        <h2>Food waste analytics</h2>
+        <p>Charts recalculate the moment a new report is logged.</p>
+      </div>
+      <div class="chart-grid">
+        <div class="card chart-card">
+          <h3>Waste by category</h3>
+          <div class="chart-sub">Kilograms wasted per food category</div>
+          <div class="chart-wrap"><canvas id="categoryChart"></canvas></div>
+        </div>
+        <div class="card chart-card">
+          <h3>Waste by location</h3>
+          <div class="chart-sub">Share of total waste per location</div>
+          <div class="chart-wrap"><canvas id="locationChart"></canvas></div>
+        </div>
+        <div class="card chart-card wide">
+          <h3>Weekly waste trend</h3>
+          <div class="chart-sub">Last 8 weeks, in kilograms</div>
+          <div class="chart-wrap"><canvas id="trendChart"></canvas></div>
+        </div>
+        <div class="card chart-card wide">
+          <h3>Top reasons for food waste</h3>
+          <div class="chart-sub">Kilograms wasted, grouped by reported reason</div>
+          <div class="chart-wrap"><canvas id="reasonChart"></canvas></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ IMPACT / SCORE / ACHIEVEMENTS ============ -->
+<section id="view-impact" hidden>
+  <div class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Impact</div>
+        <h2>Sustainability score &amp; environmental impact</h2>
+        <p>Demonstration metrics — simplified formulas explained in the README.</p>
+      </div>
+
+      <div class="score-grid">
+        <div class="card score-card">
+          <div class="score-ring">
+            <svg viewBox="0 0 180 180">
+              <defs>
+                <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#1F7A54"/>
+                  <stop offset="100%" stop-color="#0FA3A3"/>
+                </linearGradient>
+              </defs>
+              <circle class="bg" cx="90" cy="90" r="78"></circle>
+              <circle class="fg" id="scoreFg" cx="90" cy="90" r="78"></circle>
+            </svg>
+            <div class="score-num"><b id="scoreNum">0%</b><span>Sustainability Score</span></div>
+          </div>
+          <p style="margin-top:18px; font-size:.8rem;">A blended demo metric of reporting engagement, weekly trend, and location coverage.</p>
+        </div>
+
+        <div class="impact-grid">
+          <div class="card impact-card">
+            <div class="stat-icon" style="background:rgba(31,122,84,.14);">🍽️</div>
+            <div class="stat-value" id="impactMeals">0</div>
+            <div class="stat-label">Meals potentially saved</div>
+            <span class="demo-tag">Estimated</span>
+          </div>
+          <div class="card impact-card">
+            <div class="stat-icon" style="background:rgba(46,134,214,.14);">💧</div>
+            <div class="stat-value" id="impactWater">0 L</div>
+            <div class="stat-label">Water resources conserved</div>
+            <span class="demo-tag">Estimated</span>
+          </div>
+          <div class="card impact-card">
+            <div class="stat-icon" style="background:rgba(139,95,191,.14);">🌫️</div>
+            <div class="stat-value" id="impactCo2">0 kg</div>
+            <div class="stat-label">CO₂e impact avoided</div>
+            <span class="demo-tag">Estimated</span>
+          </div>
+          <div class="card impact-card">
+            <div class="stat-icon" style="background:rgba(242,153,74,.16);">♻️</div>
+            <div class="stat-value" id="impactWaste">0 kg</div>
+            <div class="stat-label">Total waste tracked</div>
+            <span class="demo-tag">Logged</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-top:64px;">
+        <div class="eyebrow">Achievements</div>
+        <h2>Milestones</h2>
+        <p>Unlocked automatically as reporting activity grows.</p>
+      </div>
+      <div class="ach-grid" id="achGrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AWARENESS ============ -->
+<section id="view-awareness" hidden>
+  <div class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Awareness</div>
+        <h2>Why reduce food waste?</h2>
+      </div>
+      <div class="awareness-grid">
+        <div class="card awareness-card"><div class="a-icon">🌍</div><h4>Environmental</h4><p>Less waste means fewer resources spent growing, transporting, and disposing of food that's never eaten.</p></div>
+        <div class="card awareness-card"><div class="a-icon">💰</div><h4>Economic</h4><p>Every wasted plate is wasted money — for canteens, institutions, and households alike.</p></div>
+        <div class="card awareness-card"><div class="a-icon">🤝</div><h4>Social</h4><p>Surplus food that's tracked early can be redirected to people who need it.</p></div>
+        <div class="card awareness-card"><div class="a-icon">📦</div><h4>Resource management</h4><p>Data on what's wasted and why helps kitchens plan portions and purchasing better.</p></div>
+      </div>
+
+      <div class="section-head" style="margin-top:60px;">
+        <h2 style="font-size:1.5rem;">Practical tips</h2>
+      </div>
+      <div class="tips-list">
+        <div class="card tip-item"><span class="t-icon">🗓️</span><p><strong>Plan meals</strong> ahead to buy and cook only what's needed.</p></div>
+        <div class="card tip-item"><span class="t-icon">🧊</span><p><strong>Store food properly</strong> to extend freshness and prevent spoilage.</p></div>
+        <div class="card tip-item"><span class="t-icon">🍲</span><p><strong>Use leftovers</strong> creatively instead of discarding them.</p></div>
+        <div class="card tip-item"><span class="t-icon">🏷️</span><p><strong>Check expiry dates</strong> regularly and rotate stock (first in, first out).</p></div>
+        <div class="card tip-item"><span class="t-icon">🍛</span><p><strong>Serve appropriate portions</strong> to match typical consumption.</p></div>
+        <div class="card tip-item"><span class="t-icon">🎁</span><p><strong>Donate suitable surplus food</strong> to local shelters or food banks.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="view-about" hidden>
+  <div class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">About</div>
+        <h2>How EcoBite works</h2>
+      </div>
+      <div class="about-grid">
+        <div class="card" style="padding:32px;">
+          <h3 style="font-size:1.1rem;">This prototype</h3>
+          <p>EcoBite is a frontend-only, cloud-ready prototype. It has no backend server or database — every report you submit is saved in your browser's <strong>LocalStorage</strong>, which acts as a stand-in demo data layer.</p>
+          <div class="tech-pill-row">
+            <span class="tech-pill">HTML5</span><span class="tech-pill">CSS3</span><span class="tech-pill">Vanilla JavaScript</span><span class="tech-pill">Chart.js</span><span class="tech-pill">LocalStorage</span><span class="tech-pill">Geolocation API</span>
+          </div>
+          <h3 style="font-size:1.1rem; margin-top:26px;">Moving to production</h3>
+          <p>A real deployment would swap LocalStorage for a managed cloud database — for example Firebase, Supabase, AWS, Google Cloud, or Azure — behind a small API layer, without changing the rest of the app.</p>
+        </div>
+
+        <div>
+          <div class="card" style="padding:28px; margin-bottom:20px;">
+            <h4 style="font-size:.85rem; text-align:center; color:var(--ink-faint); text-transform:uppercase; letter-spacing:.06em;">This prototype's flow</h4>
+            <div class="arch-flow">
+              <div class="arch-node" style="background:rgba(31,122,84,.12); color:var(--leaf-dark);">Student / Staff</div>
+              <div class="arch-arrow">↓</div>
+              <div class="arch-node" style="background:rgba(15,163,163,.12); color:var(--teal);">Web App (this page)</div>
+              <div class="arch-arrow">↓</div>
+              <div class="arch-node" style="background:rgba(46,134,214,.12); color:var(--sky);">Food Waste Reporting System</div>
+              <div class="arch-arrow">↓</div>
+              <div class="arch-node" style="background:rgba(139,95,191,.12); color:var(--plum);">Browser LocalStorage</div>
+              <div class="arch-arrow">↓</div>
+              <div class="arch-node" style="background:rgba(242,153,74,.14); color:#8a5321;">Analytics Dashboard</div>
+              <div class="arch-arrow">↓</div>
+              <div class="arch-node" style="background:rgba(245,194,66,.2); color:#8a6b0e;">Sustainability Insights</div>
+            </div>
+          </div>
+          <div class="card" style="padding:28px;">
+            <h4 style="font-size:.85rem; text-align:center; color:var(--ink-faint); text-transform:uppercase; letter-spacing:.06em;">Production architecture</h4>
+            <div class="arch-flow">
+              <div class="arch-node" style="background:rgba(31,122,84,.12); color:var(--leaf-dark);">User</div>
+              <div class="arch-arrow">↓</div>
+              <div class="arch-node" style="background:rgba(15,163,163,.12); color:var(--teal);">Cloud Web Application</div>
+              <div class="arch-arrow">↓</div>
+              <div class="arch-node" style="background:rgba(46,134,214,.12); color:var(--sky);">Cloud API</div>
+              <div class="arch-arrow">↓</div>
+              <div class="arch-node" style="background:rgba(139,95,191,.12); color:var(--plum);">Cloud Database</div>
+              <div class="arch-arrow">↓</div>
+              <div class="arch-node" style="background:rgba(242,153,74,.14); color:#8a5321;">Analytics</div>
+              <div class="arch-arrow">↓</div>
+              <div class="arch-node" style="background:rgba(245,194,66,.2); color:#8a6b0e;">Dashboard</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="brand" style="color:#fff;">🌱 EcoBite</div>
+        <p style="margin-top:10px; max-width:320px;">A cloud-ready platform for reporting, monitoring, and reducing food waste — built to help colleges and communities act on real data.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#" data-target="dashboard" class="footer-nav">Dashboard</a></li>
+          <li><a href="#" data-target="report" class="footer-nav">Report waste</a></li>
+          <li><a href="#" data-target="analytics" class="footer-nav">Analytics</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Project</h4>
+        <ul>
+          <li><a href="#" data-target="about" class="footer-nav">About &amp; architecture</a></li>
+          <li><a href="README.md">README</a></li>
+          <li><a href="LICENSE">License</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 EcoBite. Built as a frontend demonstration project.</span>
+      <span>Made with 🌱 for a lower-waste campus.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+<script src="js/utils/storage.js"></script>
+<script src="js/utils/date-time.js"></script>
+<script src="js/utils/validation.js"></script>
+<script src="js/utils/calculations.js"></script>
+<script src="js/services/waste-service.js"></script>
+<script src="js/components/notifications.js"></script>
+<script src="js/components/report-form.js"></script>
+<script src="js/components/report-list.js"></script>
+<script src="js/components/dashboard.js"></script>
+<script src="js/components/statistics.js"></script>
+<script src="js/components/charts.js"></script>
+<script src="js/app.js"></script>
+<script>
+  // Footer nav links + hero mini-stats (kept in app.js scope-free for simplicity)
+  document.querySelectorAll('.footer-nav').forEach(a => a.addEventListener('click', (e) => { e.preventDefault(); EcoApp.navigate(a.dataset.target); }));
+  document.addEventListener('ecobite:report-added', updateHeroStats);
+  document.addEventListener('DOMContentLoaded', () => setTimeout(updateHeroStats, 50));
+  function updateHeroStats(){
+    const reports = WasteService.getAll();
+    document.getElementById('heroTotal').textContent = EcoCalc.totalWasteKg(reports).toFixed(1);
+    document.getElementById('heroReports').textContent = reports.length;
+    document.getElementById('heroScore').textContent = EcoCalc.sustainabilityScore(reports) + '%';
+  }
+</script>
+</body>
+</html>
